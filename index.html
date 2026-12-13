@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Argentina y Milei</title>
+<meta name="claude:search" content="Animated slide presentation in Spanish about Argentina under Javier Milei: politics, protests, migration, security, the economic shock, inflation, the dollar and natural resources. Viewers click or use the arrow keys to step through slides whose bullets, charts and illustrations build in one by one, including migration routes that draw themselves on a map. Dark grey slides with turquoise headings, like a Keynote or PowerPoint deck.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#1e1e1e;overflow:hidden;font:15px/1.4 system-ui,sans-serif;color:#fff}
+#vp{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:#595959;flex:none}
+.sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.sl.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.sl>img.base{position:absolute;inset:0;width:1920px;height:1080px}
+.L{position:absolute;opacity:0;will-change:opacity,transform;transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),clip-path .7s cubic-bezier(.6,.05,.3,1)}
+.L.up{transform:translateY(34px)}
+.L.left{transform:translateX(-70px)}
+.L.right{transform:translateX(90px)}
+.L.pop{transform:scale(.82);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.L.zoom{transform:scale(1.08);transition:opacity 1.2s ease,transform 2s cubic-bezier(.2,.8,.2,1)}
+.L.spin{transform:rotate(-90deg) scale(.7);transition:opacity .35s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.L.wipe{opacity:1;clip-path:inset(0 100% 0 0)}
+.L.fade{transition:opacity .5s ease}
+.L.in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+.L.out{opacity:0!important;transition:opacity .5s ease}
+.noanim,.noanim *{transition:none!important}
+svg.draw{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+svg.draw .grp{opacity:0;transition:opacity .2s}
+svg.draw .grp.in{opacity:1}
+svg.draw .head{opacity:0;transition:opacity .3s ease}
+svg.draw .head.on{opacity:1}
+#hud{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;opacity:0;transition:opacity .3s}
+#hud.show{opacity:1}
+#hud button{background:#333;color:#fff;border:1px solid #555;border-radius:8px;min-width:40px;height:36px;font:inherit;cursor:pointer}
+#hud button:focus-visible{outline:2px solid #77e4df}
+#num{font-variant-numeric:tabular-nums;color:#bbb;padding:0 6px}
+#help{position:fixed;left:14px;bottom:12px;color:#999;font-size:13px;opacity:0;transition:opacity .3s}
+body:hover #help{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage"></div></div>
+<div id="hud"><button id="fs" aria-label="Pantalla completa">⛶</button></div>
+<script>
+{
+const D=[{"base":"img/s01.webp","layers":{},"steps":[]},{"base":"img/s02.webp","layers":{},"steps":[]},{"base":"img/s03_base.webp","layers":{"foto":{"src":"img/s03_foto.webp","x":1040,"y":0,"w":880,"h":1080},"p34":{"src":"img/s03_p34.webp","x":139,"y":523,"w":833,"h":175}},"auto":[["foto","right",150],["p34","up",450]],"steps":[]},{"base":"img/s04_base.webp","layers":{"tiles":{"src":"img/s04_tiles.webp","x":122,"y":465,"w":812,"h":573}},"steps":[[["tiles","up",0]]]},{"base":"img/s05.webp","layers":{},"steps":[]},{"base":"img/s06_base.webp","layers":{"emi":{"src":"img/s06_emi.webp","x":250,"y":151,"w":542,"h":661},"brain":{"src":"img/s06_brain.webp","x":224,"y":814,"w":108,"h":132},"inmA":{"src":"img/s06_inmA.webp","x":146,"y":460,"w":376,"h":226},"inmB":{"src":"img/s06_inmB.webp","x":36,"y":549,"w":358,"h":213},"punto":{"src":"img/s06_punto.webp","x":1026,"y":664,"w":724,"h":136}},"svg":{"Y":[{"d":"M 48 502 C 152 307.33 136 140 0 0","tx":296,"ty":290,"c":"#f7c948","k":"pat","pat":[2,11],"sw":5,"cap":"round"},{"d":"M 20.29 5.39 L 0 0 L 4.80 20.44","tx":296,"ty":290,"c":"#f7c948","k":"head"},{"d":"M 0 580 C 178.67 470.67 278.67 277.33 300 0","tx":352,"ty":224,"c":"#f7c948","k":"pat","pat":[2,11],"sw":5,"cap":"round"},{"d":"M 21.54 18.78 L 12.15 0 L 0 17.12","tx":639.85,"ty":224,"c":"#f7c948","k":"head"}],"B":[{"d":"M 84.5 0 C 15.17 77.33 -11.5 153.33 4.5 228","tx":275.5,"ty":484,"c":"#8ec5ff","k":"pat","pat":[2,11],"sw":5,"cap":"round"},{"d":"M 0 4.53 L 14.33 19.86 L 21.12 0","tx":265.67,"ty":692.14,"c":"#8ec5ff","k":"head"},{"d":"M 8 0 C 2.67 24 0 49.33 0 76","tx":292,"ty":644,"c":"#8ec5ff","k":"pat","pat":[2,11],"sw":5,"cap":"round"},{"d":"M 0 0 L 10.8 18 L 21.6 0","tx":281.2,"ty":702,"c":"#8ec5ff","k":"head"},{"d":"M 32 0 C 32 26.67 21.33 52 0 76","tx":332,"ty":660,"c":"#8ec5ff","k":"pat","pat":[2,11],"sw":5,"cap":"round"},{"d":"M 3.89 0 L 0 20.63 L 20.03 14.35","tx":332,"ty":715.37,"c":"#8ec5ff","k":"head"}]},"steps":[[["draw:Y","",0],["emi","fade",1300],["brain","pop",1900]],[["inmA","fade",0],["draw:B","",350],["inmB","fade",2300],["punto","up",2300]]]},{"base":"img/s07.webp","layers":{},"steps":[]},{"base":"img/s08.webp","layers":{},"steps":[]},{"base":"img/s09_base2.webp","layers":{"org":{"src":"img/s09_org.webp","x":891,"y":294,"w":455,"h":352},"n4":{"src":"img/s09_n4.webp","x":889,"y":207,"w":578,"h":94},"com":{"src":"img/s09_com.webp","x":1346,"y":294,"w":452,"h":352},"juez":{"src":"img/s09_juez.webp","x":122,"y":734,"w":1676,"h":182}},"steps":[[["org","left",0],["n4","pop",500],["com","left",1000],["juez","up",1500]]]},{"base":"img/s10.webp","layers":{},"steps":[]},{"base":"img/s11.webp","layers":{},"steps":[]},{"base":"img/s12_base.webp","layers":{"imp":{"src":"img/s12_imp.webp","x":875,"y":385,"w":171,"h":197},"dem":{"src":"img/s12_dem.webp","x":853,"y":718,"w":214,"h":215},"inf":{"src":"img/s12_inf.webp","x":464,"y":788,"w":153,"h":191},"gastos":{"src":"img/s12_gastos.webp","x":314,"y":638,"w":111,"h":35},"lel":{"src":"img/s12_lel.webp","x":1171,"y":616,"w":342,"h":365},"int":{"src":"img/s12_int.webp","x":1303,"y":315,"w":153,"h":197},"cada":{"src":"img/s12_cada.webp","x":1498,"y":636,"w":171,"h":32}},"svg":{"a1":[{"d":"M 606.1 394.2 A 280 280 0 0 1 911.0 445.2","tx":0,"ty":0,"c":"#77E4DF","k":"solid"},{"d":"M 911.0 445.2 L 890.3 441.0 L 905.3 424.9 Z","tx":0,"ty":0,"c":"#77E4DF","k":"head"}],"a2":[{"d":"M 960 584 L 960 704","tx":0,"ty":0,"c":"#FFFFFF","k":"solid"},{"d":"M 960 720 L 949 700 L 971 700 Z","tx":0,"ty":0,"c":"#FFFFFF","k":"head"}],"a3":[{"d":"M 911.0 854.8 A 280 280 0 0 1 606.1 905.8","tx":0,"ty":0,"c":"#77E4DF","k":"solid"},{"d":"M 606.1 905.8 L 627.0 903.1 L 618.1 923.2 Z","tx":0,"ty":0,"c":"#77E4DF","k":"head"}],"a4":[{"d":"M 487.9 806.6 A 280 280 0 0 1 487.9 493.4","tx":0,"ty":0,"c":"#77E4DF","k":"solid"},{"d":"M 487.9 493.4 L 486.9 514.5 L 468.7 502.2 Z","tx":0,"ty":0,"c":"#77E4DF","k":"head"}],"r1":[{"d":"M 1009.0 854.8 A 280 280 0 0 0 1313.9 905.8","tx":0,"ty":0,"c":"#8EC5FF","k":"solid"},{"d":"M 1313.9 905.8 L 1301.9 923.2 L 1293.0 903.1 Z","tx":0,"ty":0,"c":"#8EC5FF","k":"head"}],"r2":[{"d":"M 1432.1 806.6 A 280 280 0 0 0 1432.1 493.4","tx":0,"ty":0,"c":"#8EC5FF","k":"solid"},{"d":"M 1432.1 493.4 L 1451.3 502.2 L 1433.1 514.5 Z","tx":0,"ty":0,"c":"#8EC5FF","k":"head"}],"r3":[{"d":"M 1313.9 394.2 A 280 280 0 0 0 1009.0 445.2","tx":0,"ty":0,"c":"#8EC5FF","k":"solid"},{"d":"M 1009.0 445.2 L 1014.7 424.9 L 1029.7 441.0 Z","tx":0,"ty":0,"c":"#8EC5FF","k":"head"}]},"steps":[[["draw:a1","",0],["imp","pop",1000]],[["draw:a2","",0],["dem","pop",700]],[["draw:a3","",0],["inf","pop",1000],["draw:a4","",1500],["gastos","fade",2000]],[["draw:r1","",0],["lel","pop",1000]],[["draw:r2","",0],["int","pop",1000],["draw:r3","",1500],["cada","fade",2000]]]},{"base":"img/s13.webp","layers":{},"steps":[]},{"base":"img/s14_base.webp","layers":{"torta":{"src":"img/s14_torta.webp","x":1114,"y":244,"w":734,"h":734}},"steps":[[["torta","spin",0]]]},{"base":"img/s15_base.webp","layers":{"ef":{"src":"img/s15_ef.webp","x":122,"y":521,"w":858,"h":279}},"steps":[[["ef","up",0]]]},{"base":"img/s16.webp","layers":{},"steps":[]},{"base":"img/s17.webp","layers":{},"steps":[]},{"base":"img/s18.webp","layers":{},"steps":[]},{"base":"img/s19.webp","layers":{},"steps":[]},{"base":"img/s20_base.webp","layers":{"land":{"src":"img/s20_land.webp","x":964,"y":803,"w":178,"h":147},"prod":{"src":"img/s20_prod.webp","x":1076,"y":560,"w":511,"h":328},"dest":{"src":"img/s20_dest.webp","x":870,"y":420,"w":1018,"h":96},"s2":{"src":"img/s20_s2.webp","x":1352,"y":194,"w":566,"h":423},"s3":{"src":"img/s20_s3.webp","x":1162,"y":334,"w":287,"h":160}},"steps":[[["land","fade",0],["draw:cn","",300],["draw:us","",300],["prod","pop",1600],["dest","pop",2100]],[["s2","fade",0]],[["draw:eu","",0],["s3","pop",1500]]],"svg":{"cn":[{"d":"M 0 416 C 14 426.7 38.3 471.7 84 480 C 129.7 488.3 224 475.7 274 466 C 324 456.3 345.7 443.7 384 422 C 422.3 400.3 470 371.7 504 336 C 538 300.3 560.7 234 588 208 C 615.3 182 645.3 198 668 180 C 690.7 162 706.7 130 724 100 C 741.3 70 764 16.7 772 0","tx":1016,"ty":464,"c":"#6EE07A","k":"pat","pat":[1,9],"sw":3.5,"cap":"round","T":2200}],"us":[{"d":"M 112 372 C 126 369.3 166.7 382.7 196 356 C 225.3 329.3 280.7 257.3 288 212 C 295.3 166.7 268 112.7 240 84 C 212 55.3 160 54 120 40 C 80 26 20 6.7 0 0","tx":904,"ty":508,"c":"#6EE07A","k":"pat","pat":[10,10],"sw":3.5,"cap":"butt","T":1800,"sync":1},{"d":"M 112 372 C 126 369.3 166.7 382.7 196 356 C 225.3 329.3 280.7 257.3 288 212 C 295.3 166.7 268 112.7 240 84 C 212 55.3 160 54 120 40 C 80 26 20 6.7 0 0","tx":904,"ty":508,"c":"#E5484D","k":"pat","pat":[0,10,10,0],"sw":3.5,"cap":"butt","T":1800,"sync":1}],"eu":[{"d":"M 0 523.58 C 19.64 523.58 82.12 549.28 118.04 523.58 C 153.96 497.88 209.63 417.03 215.73 369.59 C 221.84 322.14 167.6 276.52 154.68 238.69 C 141.75 200.87 135.04 171.99 138.39 142.44 C 141.75 112.9 159.46 82.77 175.03 61.6 C 190.6 40.42 212.98 25.7 232.01 15.4 C 251.04 5.1 279.54 2.6 289 0","tx":1016,"ty":357,"c":"#5AA9FF","k":"pat","pat":[12,9],"sw":3.5,"cap":"round","T":2000}]}},{"base":"img/s21.webp","layers":{},"steps":[]},{"base":"img/s22.webp","layers":{},"steps":[]}];
+const stage=document.getElementById('stage');
+const NS='http://www.w3.org/2000/svg';
+const slides=D.map((s,i)=>{
+  const el=document.createElement('div'); el.className='sl';
+  const b=document.createElement('img'); b.className='base'; b.src=s.base; b.alt=''; b.decoding='async'; el.appendChild(b);
+  const L={};
+  if(s.svg){
+    const svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','draw'); svg.setAttribute('viewBox','0 0 1920 1080');
+    const defs=document.createElementNS(NS,'defs'); svg.appendChild(defs);
+    for(const key of Object.keys(s.svg)){
+      const g=document.createElementNS(NS,'g'); g.setAttribute('class','grp');
+      s.svg[key].forEach((p,j)=>{
+        const path=document.createElementNS(NS,'path'); path.setAttribute('d',p.d); path.setAttribute('transform',`translate(${p.tx} ${p.ty})`);
+        if(p.k==='head'){path.setAttribute('fill',p.c); path.setAttribute('class','head');}
+        else{path.setAttribute('fill','none'); path.setAttribute('stroke',p.c); path.setAttribute('stroke-width', p.sw||6); path.setAttribute('stroke-linecap',p.cap||'round'); path.setAttribute('stroke-linejoin','round'); path.setAttribute('class','dl'); path._pat=p.k==='pat'?p.pat:null; path._T=p.T||1300; path._sync=!!p.sync; path.setAttribute('stroke-dasharray','0 99999');}
+        g.appendChild(path);
+      });
+      svg.appendChild(g); L['draw:'+key]=g;
+    }
+    el.appendChild(svg);
+  }
+  for(const [k,v] of Object.entries(s.layers)){
+    const im=document.createElement('img'); im.src=v.src; im.alt=''; im.decoding='async';
+    im.className='L'; im.style.cssText=`left:${v.x}px;top:${v.y}px;width:${v.w}px;height:${v.h}px`;
+    el.appendChild(im); L[k]=im;
+  }
+  stage.appendChild(el);
+  return {el,L,steps:s.steps||[],auto:s.auto||null};
+});
+// all animated layers' initial classes
+const animOf={};
+slides.forEach((S,i)=>{const all=[...(S.auto||[]),...S.steps.flat()];for(const [k,a] of all){ if(k[0]==='-'||k.startsWith('draw:')) continue; S.L[k].classList.add(a||'fade'); }});
+let cur=0, step=0; const timers=[];
+const clearT=()=>{while(timers.length) clearTimeout(timers.pop()); raf.forEach(cancelAnimationFrame); raf.length=0;};
+const raf=[];
+function dash(p,D){const L=p._L||(p._L=p.getTotalLength()); const pat=p._pat;
+  if(!pat){p.setAttribute('stroke-dasharray',D>=L?'none':`${D.toFixed(1)} ${L+50}`);return;}
+  if(D>=L){p.setAttribute('stroke-dasharray',pat.join(' '));return;}
+  const arr=[]; let acc=0,i=0; while(acc<D){let len=pat[i%pat.length]; if(acc+len>=D){len=D-acc; arr.push(len); acc=D; i++; break;} arr.push(len); acc+=len; i++;}
+  if(arr.length%2===1) arr.push(L+50); else arr.push(0,L+50);
+  p.setAttribute('stroke-dasharray',arr.map(v=>+v.toFixed(2)).join(' '));}
+function drawG(g,instant){const ps=[...g.querySelectorAll('.dl')];
+  const headOf=p=>{let n=p.nextElementSibling; return n&&n.classList.contains('head')?n:null;};
+  if(instant){ps.forEach(p=>{dash(p,1e9); const h=headOf(p); if(h) h.classList.add('on');});return;}
+  const t0=performance.now(), ST=350; let k=0; const off=ps.map(p=>{const o=k*ST; if(!p._sync) k++; else if(p.nextElementSibling&&p.nextElementSibling._sync){} return o;}); 
+  const f=now=>{let alive=false; ps.forEach((p,j)=>{let t=Math.max(0,Math.min(1,(now-t0-off[j])/p._T)); if(t<1) alive=true; const e=t<.5?2*t*t:1-((-2*t+2)**2)/2; dash(p,(p._L||p.getTotalLength())*e); const h=headOf(p); if(h&&t>=1) h.classList.add('on');}); if(alive) raf.push(requestAnimationFrame(f));};
+  raf.push(requestAnimationFrame(f));}
+function undraw(S){for(const p of S.el.querySelectorAll('.dl')) p.setAttribute('stroke-dasharray','0 99999'); for(const h of S.el.querySelectorAll('.head')) h.classList.remove('on');}
+function apply(S,items,instant){
+  for(const [k,a,d] of items){
+    const run=()=>{
+      if(k[0]==='-'){S.L[k.slice(1)].classList.add('out');return;}
+      S.L[k].classList.add('in');
+      if(k.startsWith('draw:')) drawG(S.L[k],instant);
+    };
+    if(instant||!d) run(); else timers.push(setTimeout(run,d));
+  }
+}
+function setState(i,st,animateLast){
+  const S=slides[i];
+  S.el.classList.add('noanim');
+  for(const e of Object.values(S.L)){e.classList.remove('in','out');}
+  undraw(S);
+  void S.el.offsetWidth;
+  if(S.auto && !animateLast?.auto) apply(S,S.auto,true);
+  for(let k=0;k<st;k++){ if(animateLast&&k===st-1) continue; apply(S,S.steps[k],true); }
+  void S.el.offsetWidth;
+  S.el.classList.remove('noanim');
+  if(animateLast?.auto) apply(S,S.auto,false);
+  if(animateLast&&st>0&&!animateLast.auto) apply(S,S.steps[st-1],false);
+}
+function show(i,st,mode){
+  clearT();
+  if(i!==cur){slides[cur].el.classList.remove('on');}
+  cur=i; step=st;
+  const S=slides[i];
+  if(mode==='enter'){ setState(i,0,S.auto?{auto:true}:null); }
+  else if(mode==='step'){ setState(i,st,{auto:false}); }
+  else setState(i,st,null);
+  S.el.classList.add('on');
+  ui();
+}
+function next(){
+  const S=slides[cur];
+  if(step<S.steps.length){ step++; clearT(); setState(cur,step,{auto:false}); ui(); }
+  else if(cur<slides.length-1){ show(cur+1,0,'enter'); }
+}
+function prev(){
+  if(step>0){ show(cur,step-1,'static'); }
+  else if(cur>0){ const p=cur-1; show(p,slides[p].steps.length,'static'); }
+}
+function ui(){ try{history.replaceState(null,'','#s'+(cur+1));}catch(e){} }
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080); stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit); fit();
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home'){show(0,0,'enter');}
+  else if(e.key==='End'){const l=slides.length-1;show(l,slides[l].steps.length,'static');}
+  else if(e.key==='f'||e.key==='F'){fs();}
+});
+document.getElementById('vp').addEventListener('click',e=>{ (e.clientX<innerWidth*0.15)?prev():next(); });
+const hud=document.getElementById('hud'); let hudT=0;
+addEventListener('mousemove',()=>{hud.classList.add('show'); clearTimeout(hudT); hudT=setTimeout(()=>hud.classList.remove('show'),1800);});
+const hideHud=()=>{hud.classList.remove('show'); clearTimeout(hudT);};
+addEventListener('keydown',hideHud); document.getElementById('vp').addEventListener('mousedown',hideHud);
+function fs(){try{const d=document; if(!d.fullscreenElement) d.documentElement.requestFullscreen().catch(()=>{}); else d.exitFullscreen();}catch(e){}}
+document.getElementById('fs').onclick=e=>{e.stopPropagation();fs();};
+const h=/^#s(\d+)$/.exec(location.hash); const start=h?Math.min(slides.length,Math.max(1,+h[1]))-1:0;
+cur=start; show(start,0,'enter');
+}
+</script>
+</body>
+</html>
